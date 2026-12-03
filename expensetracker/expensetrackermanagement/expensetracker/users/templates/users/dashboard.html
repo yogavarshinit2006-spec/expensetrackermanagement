@@ -1,0 +1,37 @@
+{% extends "users/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <p class="eyebrow">YOUR SPACE</p>
+        <h1>Good to see you, {{ user.first_name|default:user.username }}.</h1>
+        <p class="subheading">Your personal home for staying on top of your finances.</p>
+    </div>
+    <a class="button button-outline" href="{% url 'users:profile_edit' %}">Edit profile <span aria-hidden="true">↗</span></a>
+</section>
+<section class="dashboard-grid">
+    <article class="welcome-card">
+        <div class="welcome-card-content">
+            <span class="welcome-symbol" aria-hidden="true">✦</span>
+            <p class="eyebrow eyebrow-light">A FRESH START</p>
+            <h2>One step at a time.</h2>
+            <p>Building a better relationship with money starts with knowing where you are. Your account is ready whenever you are.</p>
+            <a class="text-link text-link-light" href="{% url 'users:profile' %}">Get to know your account <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="card-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+    </article>
+    <aside class="side-card">
+        <div class="avatar">{{ user.first_name|default:user.username|first|upper }}</div>
+        <h3>{{ user.get_full_name|default:user.username }}</h3>
+        <p>{{ user.email }}</p>
+        <div class="divider"></div>
+        <a class="list-link" href="{% url 'users:profile' %}"><span class="list-icon">◎</span><span><strong>Personal details</strong><small>Manage your account information</small></span><span class="arrow">→</span></a>
+        <a class="list-link" href="{% url 'users:password_change' %}"><span class="list-icon">⌑</span><span><strong>Account security</strong><small>Update your password</small></span><span class="arrow">→</span></a>
+    </aside>
+</section>
+<section class="tip-strip">
+    <span class="tip-icon">✳</span>
+    <div><strong>Your account, your pace.</strong><p>Add your contact details and keep your sign-in information up to date.</p></div>
+    <a class="text-link" href="{% url 'users:profile_edit' %}">Update details <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

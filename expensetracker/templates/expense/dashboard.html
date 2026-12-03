@@ -1,0 +1,61 @@
+{% extends 'expense/base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><p class="eyebrow">{{ today|date:"F Y" }}</p><h1>Your spending, <span>at a glance.</span></h1><p class="page-subtitle">A little clarity goes a long way. Here's your money story this month.</p></div>
+  <a class="button button-primary" href="{% url 'expense:create' %}"><span>＋</span> Add expense</a>
+</section>
+
+<section class="stats-grid" aria-label="Spending summary">
+  <article class="stat-card stat-highlight">
+    <div class="stat-top"><span class="stat-label">Spent this month</span><span class="stat-icon mint">↗</span></div>
+    <div class="stat-value">₹{{ month_total|floatformat:2 }}</div>
+    <div class="stat-foot"><span class="dot dot-green"></span> {{ month_count }} transaction{{ month_count|pluralize }} this month</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span class="stat-label">All-time spending</span><span class="stat-icon lavender">▤</span></div>
+    <div class="stat-value">₹{{ total_spent|floatformat:2 }}</div>
+    <div class="stat-foot muted">Across all your expenses</div>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top"><span class="stat-label">Top category</span><span class="stat-icon peach">✦</span></div>
+    {% if top_category %}<div class="stat-value stat-category">{{ top_category.name }}</div><div class="stat-foot muted">₹{{ top_category.total|floatformat:2 }} this month</div>
+    {% else %}<div class="stat-value stat-category">Nothing yet</div><div class="stat-foot muted">Add your first expense to get started</div>{% endif %}
+  </article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel category-panel">
+    <div class="panel-heading"><div><h2>Spending by category</h2><p>A breakdown of this month's expenses</p></div><span class="panel-badge">{{ today|date:"M Y" }}</span></div>
+    {% if category_totals %}
+      <div class="category-list">
+        {% for item in category_totals %}
+        <div class="category-row">
+          <div class="category-name"><span class="category-dot dot-{{ forloop.counter0|divisibleby:2|yesno:'mint,blue' }}"></span>{{ item.name }}<strong>₹{{ item.total|floatformat:2 }}</strong></div>
+          <div class="progress-track"><div class="progress-fill fill-{{ forloop.counter0|divisibleby:2|yesno:'mint,blue' }}" style="width: {{ item.percent }}%"></div></div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><div class="empty-illustration">◌</div><strong>Your story starts here</strong><p>Add an expense this month to see your category breakdown.</p><a href="{% url 'expense:create' %}">Add an expense →</a></div>
+    {% endif %}
+  </article>
+  <article class="panel recent-panel">
+    <div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest transactions</p></div><a class="text-link" href="{% url 'expense:list' %}">See all →</a></div>
+    {% if recent_expenses %}
+      <div class="recent-list">
+        {% for expense in recent_expenses %}
+        <div class="recent-row">
+          <div class="expense-symbol symbol-{{ forloop.counter0|divisibleby:2|yesno:'mint,blue' }}">{{ expense.title|slice:":1"|upper }}</div>
+          <div class="recent-detail"><strong>{{ expense.title }}</strong><span>{{ expense.get_category_display }} · {{ expense.date|date:"M j" }}</span></div>
+          <strong class="recent-amount">−₹{{ expense.amount|floatformat:2 }}</strong>
+        </div>
+        {% endfor %}
+      </div>
+      <a class="button button-quiet full-width" href="{% url 'expense:list' %}">View all transactions</a>
+    {% else %}
+      <div class="empty-state"><div class="empty-illustration">＋</div><strong>No expenses recorded</strong><p>Whenever you spend, add it here and we'll keep everything organized.</p><a href="{% url 'expense:create' %}">Add your first expense →</a></div>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}
