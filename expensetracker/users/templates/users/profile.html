@@ -1,0 +1,24 @@
+{% extends "users/base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>My profile</h1>
+    <p class="subheading">Your personal details in one place.</p>
+</section>
+<section class="profile-card">
+    <div class="profile-top">
+        <div class="avatar avatar-large">{{ user.first_name|default:user.username|first|upper }}</div>
+        <div><h2>{{ user.get_full_name|default:user.username }}</h2><p>{{ user.email }}</p></div>
+        <a class="button button-outline button-small" href="{% url 'users:profile_edit' %}">Edit profile</a>
+    </div>
+    <div class="profile-details">
+        <div><span>First name</span><strong>{{ user.first_name|default:"Not provided" }}</strong></div>
+        <div><span>Last name</span><strong>{{ user.last_name|default:"Not provided" }}</strong></div>
+        <div><span>Username</span><strong>{{ user.username }}</strong></div>
+        <div><span>Email address</span><strong>{{ user.email }}</strong></div>
+        <div><span>Phone number</span><strong>{{ profile.phone|default:"Not provided" }}</strong></div>
+        <div><span>About you</span><strong>{{ profile.bio|default:"Not provided"|linebreaksbr }}</strong></div>
+    </div>
+</section>
+{% endblock %}
