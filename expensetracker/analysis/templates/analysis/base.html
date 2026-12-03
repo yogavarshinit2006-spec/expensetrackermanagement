@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Analysis{% endblock %} · Pennywise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'analysis/css/analysis.css' %}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'analysis:dashboard' %}">
+            <span class="brand-mark">P</span>
+            <span>Pennywise<small>EXPENSE TRACKER</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav">
+            <a class="active" href="{% url 'analysis:dashboard' %}"><span class="nav-icon">⌂</span> Overview</a>
+            <a href="#spending"><span class="nav-icon">↘</span> Spending insights</a>
+            <a href="#cashflow"><span class="nav-icon">↔</span> Cash flow</a>
+            <a href="#budgets"><span class="nav-icon">◎</span> Budget health</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="module-note"><span>✦</span> A clearer view of your finances, all in one place.</div>
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div><span class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Overview{% endblock %}</span></div>
+            <div class="topbar-right"><span class="live-dot"></span><span>Analysis overview</span></div>
+        </header>
+        <section class="page-content">
+            {% if messages %}
+                <div class="message-stack">
+                    {% for message in messages %}<div class="notice notice-{{ message.tags }}">{{ message }}</div>{% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </section>
+        <footer class="footer">Pennywise Analysis <span>·</span> Understand your money.</footer>
+    </main>
+</div>
+</body>
+</html>

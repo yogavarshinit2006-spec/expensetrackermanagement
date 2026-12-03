@@ -1,0 +1,70 @@
+{% extends 'analysis/base.html' %}
+{% block title %}Analysis{% endblock %}
+{% block breadcrumb %}Analysis{% endblock %}
+{% block content %}
+<div class="page-heading analysis-heading">
+    <div>
+        <div class="eyebrow">YOUR MONEY, IN FOCUS</div>
+        <h1>Financial analysis</h1>
+        <p>Understand your spending, income, and progress toward your goals.</p>
+    </div>
+</div>
+
+<div class="data-callout">
+    <span class="callout-icon">i</span>
+    <div><strong>Connect your financial data to get started</strong><p>Expenses, income, and budget data will appear here once those project modules are connected.</p></div>
+</div>
+
+<div class="stats-grid analysis-stats">
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon icon-lavender">↘</span><span class="stat-trend">SELECTED PERIOD</span></div>
+        <div class="stat-value stat-unavailable">—</div><div class="stat-label">Total expenses</div>
+        <div class="stat-foot"><span class="mini-dot lavender-dot"></span> Waiting for expense records</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon icon-mint">↗</span><span class="stat-trend">SELECTED PERIOD</span></div>
+        <div class="stat-value stat-unavailable">—</div><div class="stat-label">Total income</div>
+        <div class="stat-foot"><span class="mini-dot mint-dot"></span> Waiting for income records</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon icon-amber">⇄</span><span class="stat-trend">SELECTED PERIOD</span></div>
+        <div class="stat-value stat-unavailable">—</div><div class="stat-label">Net cash flow</div>
+        <div class="stat-foot"><span class="mini-dot amber-dot"></span> Income minus expenses</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon icon-sky">◎</span><span class="stat-trend">BUDGET HEALTH</span></div>
+        <div class="stat-value stat-unavailable">—</div><div class="stat-label">Budget utilization</div>
+        <div class="stat-foot"><span class="mini-dot sky-dot"></span> Waiting for budget records</div>
+    </article>
+</div>
+
+<div class="analysis-grid">
+    <section class="panel analysis-panel cashflow-panel" id="cashflow">
+        <div class="panel-heading">
+            <div><h2>Income vs. expenses</h2><p>Track how money moves over time.</p></div>
+            <span class="analysis-period">Monthly view</span>
+        </div>
+        <div class="chart-empty">
+            <div class="chart-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <strong>No financial data yet</strong>
+            <p>Add transactions to the Expenses and Income modules to see your cash flow analysis.</p>
+        </div>
+    </section>
+    <section class="panel analysis-panel" id="spending">
+        <div class="panel-heading"><div><h2>Spending breakdown</h2><p>See where your money goes.</p></div></div>
+        <div class="chart-empty compact-empty">
+            <div class="donut-placeholder" aria-hidden="true"><span></span></div>
+            <strong>Category insights are on hold</strong>
+            <p>Expense categories will be summarized here when records are available.</p>
+        </div>
+    </section>
+    <section class="panel analysis-panel budget-panel" id="budgets">
+        <div class="panel-heading"><div><h2>Budget health</h2><p>Compare spending with your plan.</p></div></div>
+        <div class="budget-empty">
+            <div class="budget-empty-icon">◎</div>
+            <div><strong>No budgets connected</strong><p>Connect the Budget module to follow your progress and remaining limits.</p></div>
+        </div>
+        <div class="budget-legend"><span><i class="legend-dot legend-purple"></i> Spent</span><span><i class="legend-dot legend-gray"></i> Remaining</span></div>
+    </section>
+</div>
+{% endblock %}
