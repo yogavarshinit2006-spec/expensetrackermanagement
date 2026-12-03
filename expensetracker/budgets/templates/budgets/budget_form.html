@@ -1,0 +1,22 @@
+{% extends 'reports/base.html' %}
+{% load static %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'budgets/css/budgets.css' %}">{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><div class="eyebrow">MAKE A PLAN THAT WORKS FOR YOU</div><h1>{{ page_title }}<span class="heading-dot">.</span></h1><p class="page-subtitle">Choose a spending category, monthly limit, and the month to track.</p></div>
+</div>
+<section class="panel form-panel">
+    <form method="post" class="entry-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="form-field"><label for="{{ form.category.id_for_label }}">Spending category</label>{{ form.category }}{{ form.category.errors }}</div>
+        <div class="form-row">
+            <div class="form-field"><label for="{{ form.month.id_for_label }}">Month</label>{{ form.month }}{{ form.month.errors }}</div>
+            <div class="form-field"><label for="{{ form.amount.id_for_label }}">Monthly limit</label><div class="amount-input"><span>$</span>{{ form.amount }}</div>{{ form.amount.errors }}</div>
+        </div>
+        <p class="budget-form-hint">Spending is calculated from expense transactions with the same category and month.</p>
+        <div class="form-actions"><a class="button button-quiet" href="{% url 'budgets:dashboard' %}">Cancel</a><button class="button button-primary" type="submit">{{ submit_label }}</button></div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends 'reports/base.html' %}
+{% load humanize static %}
+{% block title %}Budgets{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'budgets/css/budgets.css' %}">{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">PLAN WITH PURPOSE</div>
+        <h1>Your budgets<span class="heading-dot">.</span></h1>
+        <p class="page-subtitle">Set a thoughtful limit for each category and see how your spending adds up.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'budgets:budget_create' %}"><span>＋</span> Add budget</a>
+</div>
+
+<form class="filter-bar budget-filter" method="get">
+    <div class="filter-title"><span class="filter-icon">◷</span> Budget period</div>
+    <label class="filter-field"><span>MONTH</span>{{ month_form.month }}</label>
+    <button class="button button-dark filter-submit" type="submit">View month</button>
+    {% if month_form.errors %}<div class="filter-error">{{ month_form.month.errors }}</div>{% endif %}
+</form>
+
+<section class="summary-grid budget-summary" aria-label="Monthly budget summary">
+    <article class="summary-card">
+        <div class="summary-top"><span class="summary-label">PLANNED BUDGET</span><span class="metric-icon balance-icon">◎</span></div>
+        <div class="metric-value">${{ total_budget|floatformat:2|intcomma }}</div>
+        <div class="metric-foot"><span class="metric-dot blue-dot"></span> Across {{ budgets|length }} {% if budgets|length == 1 %}category{% else %}categories{% endif %}</div>
+    </article>
+    <article class="summary-card">
+        <div class="summary-top"><span class="summary-label">TOTAL SPENT</span><span class="metric-icon expense-icon">↘</span></div>
+        <div class="metric-value">${{ total_spent|floatformat:2|intcomma }}</div>
+        <div class="metric-foot"><span class="metric-dot coral-dot"></span> Matched expenses this month</div>
+    </article>
+    <article class="summary-card">
+        <div class="summary-top"><span class="summary-label">REMAINING</span><span class="metric-icon income-icon">↗</span></div>
+        <div class="metric-value {% if total_remaining < 0 %}negative{% endif %}">${{ total_remaining|floatformat:2|intcomma }}</div>
+        <div class="metric-foot"><span class="metric-dot {% if total_remaining < 0 %}coral-dot{% else %}green-dot{% endif %}"></span> Budget minus spending</div>
+    </article>
+    <article class="summary-card">
+        <div class="summary-top"><span class="summary-label">OVER BUDGET</span><span class="metric-icon savings-icon">!</span></div>
+        <div class="metric-value">{{ over_budget_count }}</div>
+        <div class="metric-foot"><span class="metric-dot {% if over_budget_count %}coral-dot{% else %}green-dot{% endif %}"></span> {% if over_budget_count %}Needs a closer look{% else %}All categories in range{% endif %}</div>
+    </article>
+</section>
+
+<section class="panel budget-panel">
+    <div class="panel-heading budget-panel-heading">
+        <div><h2>{{ month|date:"F Y" }} breakdown</h2><p>Actual expenses are matched by category and calendar month.</p></div>
+        {% if budgets %}<span class="panel-badge budget-count">{{ budgets|length }} {% if budgets|length == 1 %}CATEGORY{% else %}CATEGORIES{% endif %}</span>{% endif %}
+    </div>
+    {% if budgets %}
+    <div class="budget-list">
+        {% for budget in budgets %}
+        <article class="budget-row">
+            <div class="budget-row-top">
+                <div class="budget-category">
+                    <span class="budget-category-mark">{{ budget.category|slice:":1"|upper }}</span>
+                    <div><h3>{{ budget.category }}</h3><span class="budget-status {{ budget.status_class }}">{{ budget.status }}</span></div>
+                </div>
+                <div class="budget-actions">
+                    <a class="row-action" href="{% url 'budgets:budget_update' budget.pk %}">Edit</a>
+                    <a class="row-action delete-action" href="{% url 'budgets:budget_delete' budget.pk %}">Delete</a>
+                </div>
+            </div>
+            <div class="budget-numbers">
+                <span><strong>${{ budget.spent|floatformat:2|intcomma }}</strong> spent</span>
+                <span><strong>${{ budget.amount|floatformat:2|intcomma }}</strong> limit</span>
+                <span class="{% if budget.remaining < 0 %}negative{% else %}remaining-value{% endif %}"><strong>${{ budget.remaining|floatformat:2|intcomma }}</strong> {% if budget.remaining < 0 %}over{% else %}left{% endif %}</span>
+            </div>
+            <div class="budget-progress-track" role="progressbar" aria-label="{{ budget.category }} budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ budget.progress|floatformat:0 }}">
+                <span class="{{ budget.status_class }}" style="width: {{ budget.progress_width|floatformat:1 }}%"></span>
+            </div>
+            <div class="budget-progress-caption"><span>{{ budget.progress|floatformat:0 }}% used</span><span>Monthly limit</span></div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-transactions budget-empty">
+        <span class="empty-illustration">◎</span>
+        <strong>No budgets for {{ month|date:"F Y" }} yet</strong>
+        <span>Add a category limit to start tracking your monthly spending.</span>
+        <a class="button button-primary" href="{% url 'budgets:budget_create' %}"><span>＋</span> Create your first budget</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
