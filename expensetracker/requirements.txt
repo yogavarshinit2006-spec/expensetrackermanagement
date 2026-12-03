@@ -1,2 +1,6 @@
 Django>=5.2,<7.0
+<<<<<<< HEAD
+mysqlclient>=2.2.6
+=======
 mysqlclient>=2.2
+>>>>>>> cccf61b3e45a8d9d9481ed7597452371ef8d61b8

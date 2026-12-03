@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f5">
+    <title>{% block title %}Expense Tracker{% endblock %} · Expense Tracker</title>
+    <link rel="stylesheet" href="{% static 'users/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="brand" href="{% if user.is_authenticated %}{% url 'users:dashboard' %}{% else %}/accounts/login/{% endif %}">
+                <span class="brand-mark" aria-hidden="true">e</span>
+                <span>pennywise<span class="brand-dot">.</span></span>
+            </a>
+            {% if user.is_authenticated %}
+                <nav class="main-nav" aria-label="Main navigation">
+                    <a href="{% url 'users:dashboard' %}">Overview</a>
+                    <a href="{% url 'users:profile' %}">My profile</a>
+                    <a href="{% url 'users:password_change' %}">Security</a>
+                </nav>
+                <div class="nav-user">
+                    <span class="user-greeting">{{ user.first_name|default:user.username }}</span>
+                    <form method="post" action="{% url 'users:logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-logout" type="submit">Sign out</button>
+                    </form>
+                </div>
+            {% else %}
+                <nav class="main-nav">
+                    <a href="/accounts/login/">Sign in</a>
+                    <a class="nav-cta" href="{% url 'users:register' %}">Create account</a>
+                </nav>
+            {% endif %}
+        </div>
+    </header>
+    <main class="page-wrap">
+        {% if messages %}
+            <div class="messages" role="status">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <span>Make every dollar count.</span>
+        <span>© {% now "Y" %} Pennywise</span>
+    </footer>
+</body>
+</html>
