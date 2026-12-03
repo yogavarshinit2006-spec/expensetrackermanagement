@@ -1,0 +1,22 @@
+{% extends "users/base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>Edit your profile</h1>
+    <p class="subheading">Keep your details current so everything stays in sync.</p>
+</section>
+<section class="form-card form-card-wide">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <h2 class="form-section-title">Personal details</h2>
+        {% include "users/_form_fields.html" with form=account_form %}
+        <h2 class="form-section-title form-section-spaced">More about you</h2>
+        {% include "users/_form_fields.html" with form=profile_form %}
+        <div class="form-actions">
+            <a class="button button-quiet" href="{% url 'users:profile' %}">Cancel</a>
+            <button class="button button-primary" type="submit">Save changes</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
